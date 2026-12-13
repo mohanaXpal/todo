@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}My Tasks{% endblock %}
+{% block content %}
+<main class="container">
+    <header class="topbar">
+        <h1>My Tasks</h1>
+        <a href="{{ url_for('auth.logout') }}">Logout</a>
+    </header>
+
+    <form class="task-form" action="{{ url_for('task.add_task') }}" method="post">
+        <input type="text" name="task" placeholder="What needs to be done?" required>
+        <button type="submit">Add task</button>
+    </form>
+
+    <ul class="task-list">
+        {% for task in tasks %}
+            <li class="task {{ task.status|lower }}">
+                <span>{{ task.title }}</span>
+                <strong>{{ task.status }}</strong>
+                <div>
+                    <form action="{{ url_for('task.toggle_task', task_id=task.task_id) }}" method="post">
+                        <button type="submit">Change status</button>
+                    </form>
+                    <form action="{{ url_for('task.delete_task', task_id=task.task_id) }}" method="post">
+                        <button type="submit">Delete</button>
+                    </form>
+                </div>
+            </li>
+        {% else %}
+            <li>No tasks yet.</li>
+        {% endfor %}
+    </ul>
+
+    {% if tasks %}
+        <form action="{{ url_for('task.clear_tasks') }}" method="post">
+            <button type="submit">Clear all</button>
+        </form>
+    {% endif %}
+</main>
+{% endblock %}

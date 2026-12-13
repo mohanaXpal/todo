@@ -1,0 +1,7 @@
+#virtual enviroment
+env/
+venv/
+.venv/
+.env
+__pycache__
+*.pyc
