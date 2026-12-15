@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+
+
+{% block content %}
+<div class="parent">
+<h1>To-do</h1>
+<p>Turn your 'I'll do it later' into 'Finally done!</p>
+<a href="{{url_for('auth.signup')}}" class="btn btn-primary buttons">Get Started</a>
+</div>
+{% endblock %}
