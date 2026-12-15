@@ -24,12 +24,12 @@ def create_app():
 
     from project2.routes import auth_bp
     from project2.routes import task_bp
+    from project2.routes import home_bp
     app.register_blueprint(auth_bp)
     app.register_blueprint(task_bp)
+    app.register_blueprint(home_bp)
 
-    @app.route("/")
-    def index():
-        return redirect(url_for("task.view_task"))
+   
 
     return app
 
