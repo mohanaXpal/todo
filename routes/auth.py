@@ -6,8 +6,8 @@ auth_bp=Blueprint("auth",__name__)
 @auth_bp.route("/login",methods=["GET","POST"])
 def login():
     if request.method=="POST":
-        username=request.form.get("name")
-        password=request.form.get("password")       
+        username=request.form.get("name").strip()
+        password=request.form.get("userpassword")       
         user= User.query.filter_by(Name=username).first()
         if user.Password==password:
             flash("Login Successfully executed","success")
@@ -25,7 +25,7 @@ def login():
 def signup():
     if request.method=="POST":
         username=request.form.get("name").strip()
-        password=request.form.get("password")
+        password=request.form.get("userconfirmpassword")
         if not username or not password:
             flash("Name and password are required.","danger")
             return redirect(url_for("auth.signup"))
