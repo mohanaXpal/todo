@@ -12,6 +12,7 @@ def create_app():
     app=Flask(__name__)
 
     app.config["SECRET_KEY"]= os.getenv('SECRET_KEY') 
+    print(os.getenv('SECRET_KEY')is not None)
     app.config["SQLALCHEMY_DATABASE_URI"]="sqlite:///todo.db"
     app.config["SQLALCHEMY_TRACK_MODIFICATIONS"]=False
 

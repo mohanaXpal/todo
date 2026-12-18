@@ -10,10 +10,14 @@
       integrity="sha384-rbsA2VBKQhggwzxH7pPCaAqO46MgnOM80zW1RWuH61DGLwZJEdK2Kadq2F9CUG65"
       crossorigin="anonymous"
     />
+     <link rel="stylesheet" href="{{url_for('static',filename='CSS/form.css')}}">
   </head>
   <body>
-    <form method="post" action="{{url_for(auth.signup)}}">
-      <div class="container">
+    <form method="post" action="{{url_for('auth.signup')}}">
+      <div class="box">
+        <div>
+          <h1 style="text-align: center;"class="mb-2">Signup</h1>
+        </div>
         <div class="mb-3">
           <label for="username" class="form-label"
             >Username</label
@@ -48,6 +52,7 @@
             required
           />
         </div>
+         <div class="error text-danger"></div>
         <button type="submit" class="btn btn-primary">Submit</button>
       </div>
     </form>

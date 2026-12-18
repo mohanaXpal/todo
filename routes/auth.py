@@ -9,16 +9,18 @@ def login():
         username=request.form.get("name").strip()
         password=request.form.get("userpassword")       
         user= User.query.filter_by(Name=username).first()
-        if user.Password==password:
-            flash("Login Successfully executed","success")
-            session["username"]=username
-            return redirect(url_for("task.viewTask"))
-        elif user.Password!=password:
-            flash("Invalid password,try again!","danger")
-            return redirect(url_for("auth.login"))
-        else :
-            flash("create an account!","wrong")
-            return redirect(url_for("auth.signup"))
+        if user :
+            if user.Password==password:
+                flash("Login Successfully executed","success")
+                session["username"]=username
+                return redirect(url_for("task.viewTask"))
+            elif user.Password!=password:
+                flash("Invalid password,try again!","danger")
+                return redirect(url_for("auth.login"))
+           
+        else:
+             flash("create an account!","wrong")
+             return redirect(url_for("auth.signup"))
     return render_template("login.html")
 
 @auth_bp.route("/signup",methods=["GET","POST"]) 
