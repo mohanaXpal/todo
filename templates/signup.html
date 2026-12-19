@@ -30,6 +30,16 @@
             name="name"
             required
           />
+          
+        {% with messages =get_flashed_messages(with_categories=true) %}
+        {% for catagory,msg in messages %}
+        {% if catagory == "user_error" %}
+        <p class="text-danger mt-1 mb-1">
+          {{msg}}
+        </p>
+        {% endif %}
+        {% endfor %}
+        {% endwith %}
          
         </div>
         <div class="mb-3">
@@ -42,6 +52,15 @@
             required
           />
         </div>
+        {% with messages =get_flashed_messages(with_categories=true) %}
+        {% for catagory,msg in messages %}
+        {% if catagory == "password_error" %}
+        <p class="text-danger mt-1 mb-1">
+          {{msg}}
+        </p>
+        {% endif %}
+        {% endfor %}
+        {% endwith %}
         <div class="mb-3">
           <label for="exampleInputPassword1" class="form-label">Confirm Password</label>
           <input

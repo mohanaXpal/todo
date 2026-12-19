@@ -11,16 +11,17 @@ def login():
         user= User.query.filter_by(Name=username).first()
         if user :
             if user.Password==password:
-                flash("Login Successfully executed","success")
                 session["username"]=username
                 return redirect(url_for("task.viewTask"))
             elif user.Password!=password:
                 flash("Invalid password,try again!","danger")
                 return redirect(url_for("auth.login"))
-           
         else:
-             flash("create an account!","wrong")
-             return redirect(url_for("auth.signup"))
+            from flask import current_app
+
+            print(current_app.config.get("SECRET_KEY") is not None)
+            flash("create an account!","danger")
+            return redirect(url_for("auth.login"))
     return render_template("login.html")
 
 @auth_bp.route("/signup",methods=["GET","POST"]) 
@@ -29,10 +30,10 @@ def signup():
         username=request.form.get("name").strip()
         password=request.form.get("userconfirmpassword")
         if not username or not password:
-            flash("Name and password are required.","danger")
+            flash("Name and password are required.","password_error")
             return redirect(url_for("auth.signup"))
         if User.query.filter_by(Name=username).first():
-            flash("That username is already in use.","danger")
+            flash("That username is already in use.","user_error")
             return redirect(url_for("auth.signup"))
 
         user1=User(Name=username,Password=password)

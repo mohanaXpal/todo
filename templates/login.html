@@ -43,7 +43,21 @@
           />
         </div>
        
-        
+        {% with messages =get_flashed_messages(with_categories=true) %}
+        {% for catagory,msg in messages %}
+        {% if msg == "create an account!" %}
+
+        <p class="text-{catagory}">
+          <a href="{{url_for('auth.signup')}}" class="text-danger">{{msg}}</a>
+        </p>
+        {% else %}
+        <p class="text-{{catagory}}">
+          {{msg}}
+        </p>
+        {% endif %}
+
+        {% endfor %}
+        {% endwith %}
 
         <button type="submit" class="btn btn-primary mb-3  ">Login</button>
         <a href="{{url_for('auth.signup')}}" class="btn btn-primary  ">Signup</a>
