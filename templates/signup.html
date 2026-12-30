@@ -13,7 +13,7 @@
      <link rel="stylesheet" href="{{url_for('static',filename='CSS/form.css')}}">
   </head>
   <body>
-    <form method="post" action="{{url_for('auth.signup')}}">
+    <form method="post" action="{{url_for('auth.signup')}}" id="form">
       <div class="box">
         <div>
           <h1 style="text-align: center;"class="mb-2">Signup</h1>
@@ -49,6 +49,8 @@
             class="form-control"
             id="InputPassword1"
             name="userpassword"
+            minlength="5"
+            maxlength="8"
             required
           />
         </div>
@@ -68,6 +70,8 @@
             class="form-control"
             id="exampleInputPassword1"
             name="userconfirmpassword"
+            minlength="5"
+            maxlength="8"
             required
           />
         </div>
